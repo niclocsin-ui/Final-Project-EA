@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public High School - Enterprise System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo-area">
+            <h2>School ERP</h2>
+            <p>Ent. Architecture</p>
+        </div>
+        <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+        <button class="nav-btn" data-target="enrollment">Enrollment System</button>
+        <button class="nav-btn" data-target="library">Library Catalog</button>
+        <button class="nav-btn" data-target="grades">Grade Management</button>
+        <button class="nav-btn" data-target="tech-specs">Tech Architecture</button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="content-section active">
+            <header>
+                <h1>Enterprise Overview</h1>
+                <p>College of Computer Studies - Enterprise Architecture Implementation</p>
+            </header>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <h3>System Status</h3>
+                    <div class="status-indicator">
+                        <span class="dot online"></span>
+                        <span>Server Online (Ubuntu OS)</span>
+                    </div>
+                    <p><strong>Central DB:</strong> Connected</p>
+                </div>
+                <div class="card">
+                    <h3>Value Network</h3>
+                    <p>Active nodes: Registrars, Teachers, Library, DepEd Portal.</p>
+                </div>
+                <div class="card">
+                    <h3>Zachman Framework</h3>
+                    <p>Current View: <strong>Builder (Technology Model)</strong></p>
+                    <p>Physical Network & UI Design</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENROLLMENT SECTION (Ref: PDF 2 & 3) -->
+        <section id="enrollment" class="content-section">
+            <header>
+                <h1>Student Enrollment & Registration</h1>
+            </header>
+
+            <div class="grid-container">
+                <!-- Feature: Online Enrollment Form -->
+                <div class="card">
+                    <h3>New Student Application</h3>
+                    <form id="enrollmentForm">
+                        <div class="form-group">
+                            <label for="sName">Student Name (Last, First, MI)</label>
+                            <input type="text" id="sName" placeholder="e.g., Locsin III, Nicasio S." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sLevel">Year Level</label>
+                            <select id="sLevel">
+                                <option>Grade 7</option>
+                                <option>Grade 8</option>
+                                <option>Grade 9</option>
+                                <option>Grade 10</option>
+                                <option>Grade 11</option>
+                                <option>Grade 12</option>
+                            </select>
+                        </div>
+                        <!-- Feature: Document Upload Functionality -->
+                        <div class="form-group">
+                            <label>Required Documents (Birth Cert, Card)</label>
+                            <input type="file" required>
+                        </div>
+                        <button type="submit" class="action-btn">Submit Application</button>
+                    </form>
+                </div>
+                
+                <!-- Feature: Application Tracking Module -->
+                <div class="card">
+                    <h3>Application Tracking</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>App ID</th>
+                                <th>Name</th>
+                                <th>Doc Status</th>
+                                <th>Enrollment Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicantTableBody">
+                            <tr>
+                                <td>APP-001</td>
+                                <td>Juan Cruz</td>
+                                <td>Verified</td>
+                                <td><span class="badge success">Enrolled</span></td>
+                            </tr>
+                            <tr>
+                                <td>APP-002</td>
+                                <td>Maria Santos</td>
+                                <td>Pending</td>
+                                <td><span class="badge warning">Verifying</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIBRARY SECTION (Ref: PDF 2 & Schema) -->
+        <section id="library" class="content-section">
+            <header>
+                <h1>Library Catalog System</h1>
+            </header>
+
+            <div class="card">
+                <!-- Feature: Book Catalog Search Function -->
+                <div class="search-bar">
+                    <input type="text" id="bookSearch" placeholder="Search by Title, Author or Category...">
+                </div>
+                
+                <!-- Feature: Borrowing Transaction Recording -->
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>BookID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="libraryTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- GRADES SECTION (Ref: PDF 2) -->
+        <section id="grades" class="content-section">
+            <header>
+                <h1>Grade & Transcript Management</h1>
+            </header>
+
+            <div class="card">
+                <h3>Grade Sheet Input Module</h3>
+                <p>Instructor: <strong>Mr. Jeremy Jireh Neo</strong> | Course: <strong>Enterprise Architecture</strong></p>
+                <br>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Midterm</th>
+                            <th>Finals</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023-001</td>
+                            <td>Locsin III, Nicasio S.</td>
+                            <td><input type="number" class="grade-input" value="92"></td>
+                            <td><input type="number" class="grade-input" value="94"></td>
+                            <td><button class="save-btn">Save</button></td>
+                        </tr>
+                        <tr>
+                            <td>2023-002</td>
+                            <td>Dela Cruz, Juan</td>
+                            <td><input type="number" class="grade-input" value="88"></td>
+                            <td><input type="number" class="grade-input" value="89"></td>
+                            <td><button class="save-btn">Save</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <!-- Feature: Grade Submission Portal -->
+                <div style="text-align: right;">
+                    <button class="action-btn" onclick="submitGrades()">Submit Grade Sheet to Registrar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH SPECS SECTION (Ref: PDF 5) -->
+        <section id="tech-specs" class="content-section">
+            <header>
+                <h1>Enterprise Technical Architecture</h1>
+            </header>
+
+            <div class="grid-container">
+                <div class="card">
+                    <h3>Hardware Specifications</h3>
+                    <ul class="spec-list">
+                        <li>
+                            <strong>School Server:</strong>
+                            <span>Xeon Processor, 32GB RAM, 2TB HDD, Ubuntu Server OS</span>
+                        </li>
+                        <li>
+                            <strong>Teacher Desktops:</strong>
+                            <span>Intel Core i5, 8GB RAM, 512GB SSD, Windows 11 Pro</span>
+                        </li>
+                        <li>
+                            <strong>Student Workstations:</strong>
+                            <span>Intel Core i3, 4GB RAM, 256GB SSD, Windows 11 Home</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Infrastructure & Security</h3>
+                    <ul class="spec-list">
+                        <li>
+                            <strong>Network:</strong>
+                            <span>24-Port Gigabit Switches, Dual-band Wi-Fi</span>
+                        </li>
+                        <li>
+                            <strong>Security:</strong>
+                            <span>1080p IP Cameras (NVR Storage)</span>
+                        </li>
+                        <li>
+                            <strong>Power Backup:</strong>
+                            <span>1500VA UPS for IT Equipment</span>
+                        </li>
+                        <li>
+                            <strong>Attendance:</strong>
+                            <span>Biometric Fingerprint Scanner (Cloud Sync)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
